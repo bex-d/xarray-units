@@ -250,6 +250,14 @@ def to(
         https://docs.astropy.org/en/stable/units/quantity.html
 
     """
+    from astropy import units as u
+
+    source_unit = unitsof(da, strict=True)
+    target_unit = u.Unit(units)
+
+    if source_unit.is_equivalent(u.deg_C) and target_unit.is_equivalent(u.K):
+        equivalencies = [*(equivalencies or []), *u.temperature()]
+
     return apply(da, "to", units, equivalencies)
 
 
